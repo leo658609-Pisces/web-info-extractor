@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "Extract a page title and ordered unique HTTP links from HTML."
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "requests>=2.34.2",
+]
 
 [project.scripts]
 web-info-extractor = "web_info_extractor:main"

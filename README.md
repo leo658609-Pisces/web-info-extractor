@@ -44,3 +44,15 @@ uv run pre-commit run --all-files
 ```
 
 Windows 中文路径下建议使用项目指定的 Python 3.13，较老版本可能无法正确读取可编辑安装生成的 UTF-8 路径文件。
+
+## 构建和交付
+
+```sh
+uv build
+docker build -t web-info-extractor:0.1.0 .
+docker run --rm --network none web-info-extractor:0.1.0
+```
+
+dist 目录中的 Wheel 适合直接安装，源码包用于重新构建。镜像使用 Python 3.12，通过 uv.lock 安装开发依赖，启动时默认执行全部离线测试。
+
+推送或向 main 提交 PR 会触发 [Verify and build](https://github.com/leo658609-Pisces/web-info-extractor/actions/workflows/ci.yml)。通过测试及 Ruff 检查后，工作流构建和验证软件包，保存名为 python-distributions 的制品，并在断网容器中运行测试。

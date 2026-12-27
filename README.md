@@ -20,9 +20,27 @@ page = parse_html(
     '<title>Example</title><a href="/docs">Docs</a><a href="/docs">Again</a>',
     "https://example.com/",
 )
-assert (page.title, page.count, page.links) == ("Example", 1, ["https://example.com/docs"])
+assert (page.title, page.count, page.links) == (
+    "Example",
+    1,
+    ["https://example.com/docs"],
+)
 ```
 
 网络接口为 `WebInfoExtractor(timeout=10).extract(url)`。请求出错时抛出带原始异常的 `RuntimeError`，命令行将错误写到标准错误并退出，状态码为 1。
 
 解析器以最终响应 URL 为基准解析相对路径，跳过空地址、纯页内锚点、无效端口和非 HTTP(S) 目标。绝对地址按字符串首次出现顺序保留，保留查询串和路径后的片段。没有标题时得到空字符串，没有链接时得到空列表。
+
+## 本地检查
+
+在 Git 仓库中执行以下命令。测试用固定 HTML 和模拟 HTTP 响应，无须目标网站在线。
+
+```sh
+uv run pytest --cov=web_info_extractor --cov-branch --cov-report=term-missing
+uv run ruff check .
+uv run ruff format --check .
+uv run pre-commit install
+uv run pre-commit run --all-files
+```
+
+Windows 中文路径下建议使用项目指定的 Python 3.13，较老版本可能无法正确读取可编辑安装生成的 UTF-8 路径文件。
